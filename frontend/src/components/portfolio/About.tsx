@@ -1,13 +1,31 @@
 export function About() {
   return (
-    <section className="py-12 px-4 border-t border-zinc-800/50">
+    <section id="about" className="py-12 px-4 border-t border-zinc-800/50">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-semibold text-white mb-4">About</h2>
+        <h2 className="text-2xl font-semibold text-white mb-4">
+          About Me
+        </h2>
+
         <p className="text-zinc-400 leading-relaxed">
-          I'm a passionate developer dedicated to creating high-performance applications.
-          With a strong foundation in both frontend and backend technologies, I enjoy
-          tackling complex problems and turning ideas into reality through clean,
-          maintainable code.
+          I'm Mohammed Shihan, an Information Science Engineering student
+          pursuing a Bachelor of Engineering at Yenepoya Institute of
+          Technology. I am passionate about Java Full Stack Development,
+          Artificial Intelligence, Generative AI, and building practical
+          software solutions.
+        </p>
+
+        <p className="text-zinc-400 leading-relaxed mt-4">
+          I enjoy working with technologies across frontend and backend
+          development while continuously improving my programming and
+          problem-solving skills. I have worked on projects involving
+          Artificial Intelligence, Machine Learning, computer vision, OCR,
+          and full-stack web development.
+        </p>
+
+        <p className="text-zinc-400 leading-relaxed mt-4">
+          I am always interested in learning new technologies, participating
+          in hackathons and coding activities, and gaining real-world
+          experience by building meaningful projects.
         </p>
       </div>
     </section>

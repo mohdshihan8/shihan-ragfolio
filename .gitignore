@@ -38,3 +38,5 @@ lerna-debug.log*
 
 # ChromaDB
 rag/chroma_db/
+
+to run the project(Commands)/
