@@ -39,4 +39,10 @@ lerna-debug.log*
 # ChromaDB
 rag/chroma_db/
 
+# Local tool config
+.kilo/
+
+# Dev screenshots
+frontend/public/Screenshot *.png
+
 to run the project(Commands)/

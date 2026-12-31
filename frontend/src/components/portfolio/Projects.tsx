@@ -1,30 +1,38 @@
-import { motion } from 'framer-motion'
+import { WarpGrid } from '../ui/warp-grid'
 
 const projects = [
   {
-    title: 'RAGfolio - AI-Powered Portfolio',
-    description:
-      'An AI-powered personal portfolio that uses Retrieval-Augmented Generation to answer questions about my skills, education, projects, and experience using information from my resume.',
-    technologies: ['React', 'TypeScript', 'FastAPI', 'Python', 'ChromaDB', 'Gemini API'],
+    title: "RAGfolio - AI-Powered Portfolio",
+    description: "An AI-powered personal portfolio using RAG to answer questions about my skills, education, projects and experience.",
+    technologies: ["React", "TypeScript", "FastAPI", "Python", "ChromaDB", "Gemini API"],
+    image: "/projects/ragfolio.png",
+    github: "",
+    liveDemo: ""
   },
   {
-    title: 'Diabetic Retinopathy Detection',
-    description:
-      'A Machine Learning and Computer Vision project designed to detect diabetic retinopathy from retinal images using a Convolutional Neural Network model.',
-    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'CNN'],
+    title: "Diabetic Retinopathy Detection",
+    description: "An AI-based medical image classification system using CNN and deep learning to detect diabetic retinopathy from retinal images.",
+    technologies: ["Python", "TensorFlow", "Keras", "OpenCV", "CNN"],
+    image: "/projects/diabetic-retinopathy.png",
+    github: "",
+    liveDemo: ""
   },
   {
-    title: 'Smart Automated Postal Letter Sorting System',
-    description:
-      'An OCR-based intelligent postal sorting system that recognizes address and PIN code information from letters to support automated sorting.',
-    technologies: ['Python', 'OCR', 'Computer Vision', 'Machine Learning'],
+    title: "Smart Automated Postal Letter Sorting System",
+    description: "An OCR-based intelligent postal sorting system that extracts address and PIN code information to automate letter sorting.",
+    technologies: ["Python", "OCR", "OpenCV", "Computer Vision", "Machine Learning", "Raspberry Pi"],
+    image: "/projects/postal-sorting.png",
+    github: "",
+    liveDemo: ""
   },
   {
-    title: 'LastBite - Food Waste Reduction Platform',
-    description:
-      'A full-stack platform concept designed to connect restaurants with customers and NGOs to reduce food waste by managing surplus food and redistribution.',
-    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
-  },
+    title: "LastBite - Food Waste Reduction Platform",
+    description: "A full-stack platform connecting restaurants, customers and NGOs to reduce food waste through surplus food redistribution.",
+    technologies: ["React", "Node.js", "Express.js", "MongoDB"],
+    image: "/projects/lastbite.png",
+    github: "",
+    liveDemo: ""
+  }
 ]
 
 export function Projects() {
@@ -35,38 +43,21 @@ export function Projects() {
           Projects
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02 }}
-              className="p-6 rounded-xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-colors"
-            >
-              <h3 className="font-medium text-white text-lg">
-                {project.title}
-              </h3>
-
-              <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mt-4">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="px-2 py-1 rounded-md bg-zinc-800/70 text-zinc-400 text-xs"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <WarpGrid 
+          items={projects.map(p => ({
+            src: p.image,
+            alt: p.title,
+            title: p.title,
+            meta: p.technologies.join(", "),
+            description: p.description,
+            technologies: p.technologies,
+            github: p.github,
+            liveDemo: p.liveDemo,
+            href: p.github || p.liveDemo || undefined
+          }))} 
+          warp={1} 
+          aspect={3 / 2} 
+        />
       </div>
     </section>
   )

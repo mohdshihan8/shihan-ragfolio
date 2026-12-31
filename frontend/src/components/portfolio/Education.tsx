@@ -1,5 +1,26 @@
 import { motion } from 'framer-motion'
 
+const items = [
+  {
+    title: 'Bachelor of Engineering in Information Science & Engineering',
+    place: 'Yenepoya Institute of Technology',
+    date: '2023 – 2027',
+    desc: 'Currently pursuing engineering with a focus on Software Development, Artificial Intelligence, Machine Learning, Full-Stack Development, and emerging technologies.',
+  },
+  {
+    title: 'Pre-University Education (PUC)',
+    place: 'Falcon PU College',
+    date: '2023',
+    desc: 'Completed Pre-University education, building a foundation in science, mathematics, and analytical thinking.',
+  },
+  {
+    title: 'Secondary School Education',
+    place: 'Bertrand Russell English Medium School',
+    date: '2021',
+    desc: 'Completed school education, developing foundational knowledge, communication skills, and academic abilities.',
+  },
+]
+
 export function Education() {
   return (
     <section
@@ -12,32 +33,34 @@ export function Education() {
         </h2>
 
         <div className="space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 hover:bg-zinc-900/50 transition-all"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-              <h3 className="text-lg font-medium text-white">
-                Bachelor of Engineering in Information Science Engineering
-              </h3>
+          {items.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 hover:bg-zinc-900/50 transition-all"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                <h3 className="text-lg font-medium text-white">
+                  {item.title}
+                </h3>
 
-              <span className="text-sm text-zinc-500 font-mono">
-                Expected 2027
-              </span>
-            </div>
+                <span className="text-sm text-zinc-500 font-mono">
+                  {item.date}
+                </span>
+              </div>
 
-            <p className="text-blue-400">
-              Yenepoya Institute of Technology
-            </p>
+              <p className="text-blue-400">
+                {item.place}
+              </p>
 
-            <p className="text-sm text-zinc-500 mt-4 leading-relaxed">
-              Currently pursuing engineering with a focus on software
-              development, Artificial Intelligence, Machine Learning,
-              full-stack development, and emerging technologies.
-            </p>
-          </motion.div>
+              <p className="text-sm text-zinc-500 mt-4 leading-relaxed">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

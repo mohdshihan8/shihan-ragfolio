@@ -9,7 +9,7 @@ export function About() {
         <p className="text-zinc-400 leading-relaxed">
           I'm Mohammed Shihan, an Information Science Engineering student
           pursuing a Bachelor of Engineering at Yenepoya Institute of
-          Technology. I am passionate about Java Full Stack Development,
+          Technology. I am passionate about Software Development,
           Artificial Intelligence, Generative AI, and building practical
           software solutions.
         </p>
